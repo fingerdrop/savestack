@@ -45,7 +45,7 @@ SOLUTION_CARDS = [
     ("/vendor-management", "Vendor Support",
      "Ongoing support with the vendors whose costs we reduce under contract."),
     ("/billing-consolidation", "Billing Consolidation",
-     "How SaveStack thinks about simplifying bills and vendors, and what we do instead of a billing platform."),
+     "Available on request for clients who want fewer vendor bills to manage."),
 ]
 
 add("/solutions",
@@ -196,18 +196,19 @@ add("/vendor-management",
     ]))
 
 # ---------------------------------------------------------------- billing consolidation
+# Offered on request; intentionally not promoted (owner, Nov 2026).
 add("/billing-consolidation",
     "Billing Consolidation | SaveStack",
-    "How SaveStack approaches billing consolidation: we focus on lowering what you pay, and we review vendor and account consolidation as part of a cost reduction engagement.",
+    "SaveStack can consolidate vendor billing for clients who want it, as part of a cost reduction engagement. Our focus is lowering what you pay.",
     "\n".join([
-        page_hero("Billing consolidation", "Fewer surprises. Lower bills.",
-                  ["Many businesses look for billing consolidation because their vendor bills are hard to keep track of. SaveStack's focus is lowering what you pay. Your bills continue to come from your providers, and you stay in control of payments.",
-                   "Where combining accounts, services or vendors makes sense, we evaluate it as part of a cost reduction review and present it for your approval."],
+        page_hero("Billing consolidation", "Fewer bills to manage, if you want it.",
+                  ["Our focus is lowering what your business pays for recurring services. For clients who want fewer bills to track, we can also consolidate vendor billing as part of an engagement.",
+                   "Consolidated billing is optional and set up only with your approval. Ask us about it when we talk."],
                   crumb_items=[("/", "Home"), ("/solutions", "Solutions"), ("/billing-consolidation", "Billing Consolidation")]),
-        item_list("What we do instead", "Simpler, and less expensive.", None,
-                  [("Account and service cleanup", "We look for duplicate accounts, unused services and overlapping vendors that can be combined or removed with your approval."),
-                   ("Better pricing", "We negotiate pricing on the recurring bills you already pay, starting with your existing providers."),
-                   ("Ongoing support", "We continue supporting the vendors whose costs we reduce under contract.")],
+        item_list("How it fits", "Lower pricing first. Simpler billing second.", None,
+                  [("Better pricing", "We negotiate pricing on the recurring bills you already pay, starting with your existing providers."),
+                   ("Account and service cleanup", "We look for duplicate accounts, unused services and overlapping vendors that can be combined or removed with your approval."),
+                   ("Consolidated billing on request", "Where it makes sense for your business, we can bring vendor bills together. Scope and terms are agreed in your engagement.")],
                   band="band-white", cols=3),
         card_grid([s for s in SOLUTION_CARDS if s[0] in ("/cost-reduction-services", "/technology-expense-management", "/utility-bill-auditing")],
                   band="band-ivory", h2="Related services"),
