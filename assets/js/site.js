@@ -204,11 +204,32 @@
         headers: { "Accept": "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(data)
       }).then(function (res) {
-        if (!res.ok) throw new Error("bad status " + res.status);
+        if (res.ok) return res;
+        // Formspree returns { errors: [{ field, message, code }] } on validation problems
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          var errs = (body && body.errors) || [];
+          var first = null;
+          errs.forEach(function (er) {
+            var input = er.field && form.querySelector('[name="' + er.field + '"]');
+            if (input && document.getElementById("e-" + input.id.replace("f-", ""))) {
+              setError(input, er.message || "Please check this field.");
+              if (!first) first = input;
+            }
+          });
+          var err = new Error("formspree " + res.status);
+          err.field = first;
+          throw err;
+        });
+      }).then(function () {
         form.reset();
         showStatus("ok", "Thanks. We received your message and will be in touch soon.");
         status.focus();
-      }).catch(function () {
+      }).catch(function (err) {
+        if (err && err.field) {
+          showStatus("err", "Please check the highlighted field and try again.");
+          err.field.focus();
+          return;
+        }
         showStatus("err", "Sorry, your message didn't go through. Please try again, or email info@savestack.com or call 513-655-6268.");
         status.focus();
       }).then(function () {

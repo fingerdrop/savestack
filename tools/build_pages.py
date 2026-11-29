@@ -14,13 +14,16 @@ from pages import PAGES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Contact form endpoint (Formspree URL). Empty = mailto fallback.
-FORM_ENDPOINT = ""
+FORM_ENDPOINT = "https://formspree.io/f/mppdegvo"
 
 def out_path(path):
     return os.path.join(ROOT, path.strip("/") + ".html")
 
 def set_endpoint(html):
-    return re.sub(r'(id="contact-form" data-endpoint=")[^"]*(")', r"\g<1>" + FORM_ENDPOINT + r"\2", html)
+    # data-endpoint drives the JS submit; action/method is the no-JavaScript fallback.
+    return re.sub(r'<form class="contact-form" id="contact-form"[^>]*>',
+                  f'<form class="contact-form" id="contact-form" action="{FORM_ENDPOINT}" method="POST" data-endpoint="{FORM_ENDPOINT}" novalidate>',
+                  html)
 
 def main():
     for path, p in PAGES.items():
